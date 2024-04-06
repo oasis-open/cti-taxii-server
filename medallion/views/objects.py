@@ -72,7 +72,7 @@ def validate_version_parameter_in_content_type_header():
 
 
 def validate_limit_parameter():
-    max_page = current_app.taxii_config["max_page_size"]
+    max_page = current_app.taxii_config.get("max_page_size")
     limit = request.args.get("limit", max_page)
     try:
         limit = int(limit)
